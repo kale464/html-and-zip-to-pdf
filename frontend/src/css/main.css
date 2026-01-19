@@ -1,0 +1,695 @@
+/* Dark theme overrides: root-level background and text color for better contrast in dark mode */
+html.dark body {
+  background: #071023;
+  color: #e6eef6;
+}
+
+/* Dark theme: page surface — uses gradient to add depth.
+NOTE: many properties use !important here — this increases specificity and can make future overrides harder. */
+html.dark .page {
+  background: linear-gradient(180deg, #071023, #041021) !important;
+  color: #e6eef6 !important;
+}
+
+/* Header title color in dark theme */
+html.dark .header h1 {
+  color: #e6eef6 !important;
+}
+
+/* Subtitle in dark theme — lower contrast than main text for visual hierarchy */
+html.dark .subtitle {
+  color: #9aa6b2 !important;
+}
+
+/* Card surface in dark theme: subtle gradient, thin border and heavier shadow for separation.
+Consider consolidating repeated color values into CSS variables to improve maintainability. */
+html.dark .card {
+  background: linear-gradient(180deg,#071523,#061423) !important;
+  border-color: rgba(255,255,255,0.06) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6) !important;
+}
+
+/* Method button styling for dark theme */
+html.dark .method-btn {
+  background: #0b1220 !important;
+  color: #e6eef6 !important;
+  border-color: rgba(255,255,255,0.03) !important;
+}
+
+/* Active state for method button: clear primary accent and shadow for focus/selection */
+html.dark .method-btn.active {
+  background: #1e40af !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12) !important;
+}
+
+/* Drop area for ZIP uploads in dark theme — visually matches card/input surfaces */
+html.dark .zip-drop-area {
+  background: #06101a !important;
+  border-color: rgba(255,255,255,0.06) !important;
+  color: #e6eef6 !important;
+}
+
+/* Hover state for drop area — subtle highlight to indicate interactivity */
+html.dark .zip-drop-area:hover {
+  background: #071422 !important;
+  border-color: rgba(99,102,241,0.16) !important;
+}
+
+/* Primary call-to-action inside the zip area — flattened shadow for dark mode */
+html.dark .zip-cta {
+  background: #0f172a !important;
+  color: #e6eef6 !important;
+  box-shadow: none !important;
+}
+
+/* Muted text in dark theme — used for secondary information */
+html.dark .muted {
+  color: #9aa6b2 !important;
+}
+
+/* Input fields in dark theme — ensure sufficient contrast and visible borders */
+html.dark .input {
+  background: #06101a !important;
+  color: #e6eef6 !important;
+  border-color: rgba(255,255,255,0.06) !important;
+}
+
+/* Editor surface in dark theme: inset highlight to simulate paper grain */
+html.dark .editor {
+  background: #06101a !important;
+  color: #e6eef6 !important;
+  border-color: rgba(255,255,255,0.06) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02) !important;
+}
+
+/* Editor focus in dark theme — visible focus ring; keep focus styles for keyboard accessibility */
+html.dark .editor:focus {
+  box-shadow: 0 8px 30px rgba(79,70,229,0.09) !important;
+}
+
+/* Generic label color override for dark theme */
+html.dark .label {
+  color: #e6eef6;
+}
+
+/* Toolbar label color in dark theme */
+html.dark .toolbar label {
+  color: #e6eef6;
+}
+
+/* Toolbar input base styles in dark theme — consider matching focus styles with :focus-visible for accessibility */
+html.dark .toolbar input {
+  background: #06101a;
+  color: #e6eef6;
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* Toolbar input focus — visible ring used for keyboard users */
+html.dark .toolbar input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+/* Ghost-style button in dark theme — red accent for destructive actions */
+html.dark .btn-ghost {
+  background: #2a1111 !important;
+  color: #fca5a5 !important;
+  border-color: rgba(185,28,28,0.14) !important;
+}
+
+/* Hover state for ghost button — subtle lift and darker background */
+html.dark .btn-ghost:hover:enabled {
+  transform: translateY(-3px);
+  background: #3b1a1a !important;
+  border-color: rgba(185,28,28,0.28) !important;
+}
+
+/* Success-style button in dark theme — green accent for positive actions */
+html.dark .btn-success {
+  background: #072212 !important;
+  color: #7fe08a !important;
+  border-color: rgba(7, 125, 91, 0.14) !important;
+}
+
+/* Hover state for success button */
+html.dark .btn-success:hover:enabled {
+  transform: translateY(-3px);
+  background: #0e3b1a !important;
+  border-color: rgba(10, 154, 113, 0.28) !important;
+}
+
+/* Primary button in dark theme — neutral primary look */
+html.dark .btn-primary {
+  background: #14213a !important;
+  color: #cbd5ff !important;
+  border-color: rgba(6, 81, 244, 0.16) !important;
+}
+
+/* Hover state for primary button */
+html.dark .btn-primary:hover:enabled {
+  background: #233256 !important;
+  transform: translateY(-3px);
+  border-color: rgba(6, 81, 244, 0.32) !important;
+}
+
+/* Outline button in dark theme — used for less prominent actions */
+html.dark .btn-outline {
+  background: #202020 !important;
+  color: #cdcdcd !important;
+  border-color: rgba(255,255,255,0.10) !important;
+}
+
+/* Hover state for outline button */
+html.dark .btn-outline:hover:enabled {
+  background: #2e2e2e !important;
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.18) !important;
+}
+
+/* Preview area body in dark theme */
+html.dark .preview-body {
+  background: #06101a !important;
+  border-color: rgba(255,255,255,0.04) !important;
+}
+
+/* Loading text style inside preview */
+html.dark .preview-loading {
+  color: #cbd5e1 !important;
+}
+
+/* Canvas shadow in dark theme — heavier for depth */
+html.dark .preview-container canvas {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6) !important;
+}
+
+/* Error text color in dark theme */
+html.dark .error {
+  color: #fca5a5 !important;
+}
+
+/* Layout helpers for the header right side — simple flex alignment */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Theme toggle button — visually styled as a control; ensure it is a real <button> for accessibility and has aria-labels */
+.theme-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+  border-radius: 8px;
+  transition: background .12s ease, transform .12s ease;
+}
+
+/* Hover affordance for theme toggle — slight lift */
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  background: rgba(0,0,0,0.04);
+}
+
+/* Dark theme background for theme toggle */
+html.dark .theme-toggle {
+  background: rgba(255,255,255,0.03);
+}
+
+/* Progress bar container and bar styles */
+.progress-bar-wrapper {
+  height: 6px;
+  background: #eee;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: #3b82f6; /* blue */
+  transition: width 0.2s ease;
+}
+
+/* Group for method selection controls */
+.method-switch {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Base styling for method buttons (light mode defaults below are left intact) */
+.method-btn {
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #f3f4f6;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Active state for method button (light mode defaults) */
+.method-btn.active {
+  background: #1e40af;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+  border-color: rgba(14,84,233,0.12);
+}
+
+/* Hidden file input helper */
+.file-input-hidden {
+  display: none;
+}
+
+/* ZIP drop area (light mode): layout, dashed border and hover transition for clarity */
+.zip-drop-area {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+  background: #fff;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background .12s ease, border-color .12s ease;
+}
+
+/* Hover for ZIP drop area */
+.zip-drop-area:hover {
+  background: #f8fafc;
+  border-color: #a3bffa;
+}
+
+/* CTA inside ZIP area (light mode) */
+.zip-cta {
+  font-weight: 700;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  background: #eef2ff;
+  color: #1e40af;
+  box-shadow: 0 6px 18px rgba(14,84,233,0.06);
+}
+
+/* Zip info grouping helper */
+.zip-info {
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+}
+
+/* Uploader wrapper and its file input */
+.zip-uploader {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.zip-uploader input[type="file"] {
+  border-radius: 8px;
+  padding: 0.25rem;
+}
+
+/* Muted text utility (light mode) */
+.muted {
+  color: #64748b;
+}
+
+/* Small text utility */
+.small {
+  font-size: 0.85rem;
+}
+
+/* Page container: sets min-height, background gradient and global font stack.
+Using a system font stack improves performance and platform consistency. */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #0f172a;
+  padding: 2.25rem 1rem;
+  box-sizing: border-box;
+}
+
+/* Constrains content width and centers it */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* Header layout: space-between alignment for left and right groups */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.header-left {
+  display:flex;
+  flex-direction:column;
+}
+.header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+/* Subtitle styling (light mode) — lower visual weight */
+.subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* Card surface (light mode) — rounded corners and shadow for elevation */
+.card {
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border: 1px solid #e6eef6;
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
+}
+
+/* Toolbar layout and spacing */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+/* Toolbar label baseline (light mode) */
+.toolbar label {
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+/* Toolbar input base — includes transition for focus */
+.toolbar input {
+  border: 1px solid #e6eef6;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  min-width: 180px;
+  flex: 1;
+  background: #fff;
+  color: #0f172a;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Focus style inside toolbar — visible focus ring for keyboard users */
+.toolbar .input:focus {
+  border-color: #1e40af;
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+  outline: none;
+}
+
+/* Generic label styling (light mode) */
+.label {
+  font-size: 0.9rem;
+  color: #0f172a;
+  margin-right: 0.25rem;
+}
+
+/* Input base styles (light mode) */
+.input {
+  border: 1px solid #e6eef6;
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  min-width: 160px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+/* Editor block (light mode) — monospace font for code, resizable, with subtle inset shadow */
+.editor {
+  width: 100%;
+  min-height: 200px;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #e6eef6;
+  background: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: vertical;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,0.03);
+  outline: none;
+  box-sizing: border-box;
+}
+.editor:focus {
+  box-shadow: 0 8px 30px rgba(79,70,229,0.06);
+  border-color: #c7b3ff;
+}
+
+/* Actions container: button grouping with wrapping */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+/* Error messaging (light mode) */
+.error {
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-left: 0.5rem;
+}
+
+/* Base button shared styles — keep transitions and disabled state accessible */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease, border-color .12s ease, background .12s ease;
+  box-sizing: border-box;
+}
+.btn:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  border-color: rgba(0,0,0,0.04);
+}
+
+/* Ghost button (light mode) */
+.btn-ghost {
+  background: #fff7f8;
+  color: #b91c1c;
+  border-color: rgba(185,28,28,0.06);
+}
+.btn-ghost:hover:enabled {
+  transform: translateY(-3px);
+  background: #ffe4e6;
+  border-color: rgba(185,28,28,0.18);
+}
+
+/* Success button (light mode) */
+.btn-success {
+  background: #f2fff1;
+  color: #1cb91c;
+  border-color: rgba(6,95,70,0.06);
+}
+.btn-success:hover:enabled {
+  transform: translateY(-3px);
+  background: #e6ffe4;
+  border-color: rgba(6,95,70,0.18);
+}
+
+/* Primary button (light mode) */
+.btn-primary {
+  background: #f1f2ff;
+  color: #1c1cb9;
+  border-color: rgba(14,84,233,0.08);
+}
+.btn-primary:hover:enabled {
+  background: #e4e6ff;
+  transform: translateY(-3px);
+  border-color: rgba(14,84,233,0.22);
+}
+
+/* Outline button (light mode) */
+.btn-outline {
+  background: #f7f7f7;
+  border-color: rgba(0,0,0,0.08);
+}
+.btn-outline:hover:enabled {
+  background: #e6e6e6;
+  transform: translateY(-3px);
+  border-color: rgba(0,0,0,0.22);
+}
+
+/* Layout for editor + preview side-by-side */
+.layout-with-preview {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Left column sizing */
+.left {
+  flex: 1 1 60%;
+}
+
+/* Preview area sizing and left divider */
+.preview-area {
+  flex: 1 1 40%;
+  border-left: 1px dashed #e6eef6;
+  padding-left: 1rem;
+  min-width: 280px;
+}
+
+/* Preview header space-between layout */
+.preview-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:0.5rem
+}
+
+/* Preview body: scrollable content area with rounded corners */
+.preview-body {
+  min-height: 240px;
+  max-height: 780px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #eef2ff;
+  padding: 0.75rem;
+  border-radius: 8px;
+  overflow-x: hidden;
+}
+
+/* Loading indicator style in preview */
+.preview-loading {
+  color: #334155;
+  font-weight:700
+}
+
+/* Canvas inside preview: responsive sizing and shadow for elevation */
+.preview-container canvas {
+  display:block;
+  width:100%;
+  height:auto;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  border-radius: 6px
+}
+
+/* Input info text: sizes */
+.input-info {
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+.input-info.warning {
+  color: #d9534f;
+  font-weight: 600;
+}
+
+/* Fullscreen container */
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  padding: 1rem;
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  box-sizing: border-box;
+}
+
+/* Dark theme background */
+html.dark .fullscreen {
+  background: linear-gradient(180deg, #071523, #061423);
+}
+
+/* Label stays visible but compact */
+.fullscreen .label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Editor takes all remaining space */
+.fullscreen .editor {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+
+  resize: none;
+  min-height: 0;
+  max-height: 90%;
+
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Improve focus in fullscreen */
+.fullscreen .editor:focus {
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.25);
+}
+
+/* Footer of the fullscreen */
+.fullscreen-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0.6rem 1rem;
+  gap: 1rem;
+
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+
+  border-top: 1px solid #e6eef6;
+  box-sizing: border-box;
+}
+
+/* Dark theme of the fullscreens footer */
+html.dark .fullscreen-footer {
+  background: #06101a;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* 
+  Responsive adjustments for small screens:
+  Editor increases min-height to account for vertical stacking
+  Toolbar becomes vertical so inputs take full width
+*/
+@media (max-width: 720px) {
+  .editor {
+    min-height: 320px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar .input {
+    width: 100%;
+    min-width: auto;
+  }
+}

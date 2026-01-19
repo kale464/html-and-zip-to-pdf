@@ -1,0 +1,311 @@
+<template>
+  <div class="page">
+    <div class="container">
+      <header class="header">
+        <div class="header-left">
+          <h1>HTML / ZIP → PDF</h1>
+          <div class="subtitle">FastAPI + WeasyPrint</div>
+        </div>
+
+        <div class="header-right">
+          <button
+            class="theme-toggle"
+            :aria-pressed="isDark"
+            @click="toggleTheme"
+            :title="isDark ? 'Switch to light' : 'Switch to dark'"
+          >
+            <span v-if="isDark">🌙</span>
+            <span v-else>☀️</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="card layout-with-preview">
+        <section class="left">
+          <div class="method-switch">
+            <button :class="['method-btn', method === 'editor' ? 'active' : '']" @click="method = 'editor'">Editor</button>
+            <button :class="['method-btn', method === 'zip' ? 'active' : '']" @click="method = 'zip'">Upload ZIP</button>
+          </div>
+
+          <div class="toolbar">
+            <label class="label">Filename</label>
+            <input v-model="filename" class="input" placeholder="document.pdf" />
+          </div>
+
+          <div v-if="method === 'editor'">
+            <label class="label">HTML Editor</label>
+            <textarea v-model="htmlContent" class="editor" placeholder="Paste HTML or drag HTML file here..." @dragover="onHtmlDragOver" @drop="onHtmlDrop"></textarea>
+          </div>
+
+          <div v-else>
+            <label class="label">Upload ZIP</label>
+
+            <div class="zip-uploader" @click="openZipPicker" @dragover.prevent @drop.prevent="onZipDrop">
+              <input
+                ref="zipInput"
+                class="file-input-hidden"
+                type="file"
+                accept=".zip,application/zip"
+                @change="onZipChange"
+                aria-hidden="true"
+                tabindex="-1"
+              />
+
+              <div class="zip-drop-area" role="button" aria-label="Select or drop a ZIP file">
+                <div class="zip-cta">Select ZIP</div>
+                <div class="zip-info">
+                  <div v-if="zipName">{{ zipName }}</div>
+                  <div v-else class="muted">No file selected</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="muted small">
+              ZIP may include images (png, jpg, webp...), CSS and subfolders. At least one html file is required.
+            </div>
+          </div>
+
+          <div class="actions">
+            <button
+              v-if="method === 'editor'"
+              class="btn btn-primary"
+              :disabled="generating"
+              @click="handleGeneratePdf"
+            >
+              <span v-if="generating">Generating...</span>
+              <span v-else>Generate PDF</span>
+            </button>
+
+            <button
+              v-if="method === 'zip'"
+              class="btn btn-primary"
+              :disabled="generating || !zipFile"
+              @click="handleUploadZip"
+            >
+              <span v-if="generating">Generating...</span>
+              <span v-else>Upload ZIP & Generate</span>
+            </button>
+
+            <button
+              class="btn btn-outline"
+              :disabled="generating || previewing || (method === 'zip' && !zipFile)"
+              @click="generatePreview"
+              title="Preview PDF"
+            >
+              <span v-if="previewing">{{ previewMessage }}</span>
+              <span v-else>Preview</span>
+            </button>
+
+            <button
+              v-if="method === 'editor'"
+              class="btn btn-success"
+              @click="copyHtml"
+              title="Copy HTML to clipboard"
+            >
+              {{ copyLabel }}
+            </button>
+
+            <button
+              class="btn btn-ghost"
+              @click="clearEditorOrZip"
+              title="Clear"
+            >
+              Clear
+            </button>
+
+            <div v-if="localError" class="error">{{ localError }}</div>
+          </div>
+        </section>
+
+        <aside class="preview-area">
+          <div class="preview-header">
+            <strong>Preview</strong>
+            <button class="btn btn-ghost small" @click="clearPreview">Clear</button>
+          </div>
+
+          <div class="preview-body">
+            <div v-if="previewing" class="preview-loading">{{ previewMessage }}</div>
+            <div v-else-if="previewError" class="error">{{ previewError }}</div>
+            <div ref="previewContainer" class="preview-container"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useTheme } from './composables/useTheme.ts'
+import { usePdfGeneration } from './composables/usePdfGeneration.ts'
+import { usePdfReview } from './composables/usePdfReview.ts'
+
+const { isDark, toggleTheme, setupTheme } = useTheme()
+setupTheme()
+
+const { generating, error: genError, generateFromHtml, generateFromZip, downloadBlob } = usePdfGeneration()
+
+const previewContainer = ref<HTMLDivElement | null>(null)
+const { previewing, previewError, renderFromBlob, clearPreview: clearPreviewComposable } = usePdfReview(previewContainer)
+
+const htmlContent = ref<string>(`<h1>Hello</h1><p>Replace with your HTML or drag your HTML file here</p>`)
+const filename = ref<string>('document.pdf')
+
+const copyLabel = ref("Copy HTML")
+let copyTimeout: number | null = null
+
+const method = ref<'editor'|'zip'>('editor')
+
+const zipFile = ref<File | null>(null)
+const zipName = ref<string>('')
+const zipInput = ref<HTMLInputElement | null>(null)
+
+const previewMessage = ref<string>("Generating preview...")
+const localError = ref<string>('')
+
+function openZipPicker() {
+  if (zipInput.value) {
+    zipInput.value.click()
+  }
+}
+
+function onZipDrop(e: DragEvent) {
+  e.preventDefault()
+  if (!e.dataTransfer?.files?.length) return
+  const file = e.dataTransfer.files[0]
+  if (!file || !file.name.toLowerCase().endsWith('.zip')) {
+    localError.value = 'Please select a .zip file'
+    setTimeout(() => (localError.value = ''), 2400)
+    return
+  }
+  zipFile.value = file
+  zipName.value = file.name
+}
+
+async function onZipChange(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input?.files?.[0] ?? null
+  if (!file) {
+    zipFile.value = null
+    zipName.value = ''
+    return
+  }
+  if (!file.name.toLowerCase().endsWith('.zip')) {
+    localError.value = 'Please select a .zip file'
+    setTimeout(() => (localError.value = ''), 2400)
+    input.value = ''
+    zipFile.value = null
+    zipName.value = ''
+    return
+  }
+  zipFile.value = file
+  zipName.value = file.name
+  await generatePreview()
+}
+
+function clearZip() {
+  zipFile.value = null
+  zipName.value = ''
+  if (zipInput.value) zipInput.value.value = ''
+}
+
+function clearEditorOrZip() {
+  if (method.value === 'editor') {
+    htmlContent.value = ''
+  } else {
+    clearZip()
+  }
+}
+
+async function copyHtml() {
+  try {
+    await navigator.clipboard.writeText(htmlContent.value)
+    copyLabel.value = "Copied!"
+    if (copyTimeout) clearTimeout(copyTimeout)
+    copyTimeout = window.setTimeout(() => (copyLabel.value = "Copy HTML"), 5000)
+  } catch {
+    localError.value = 'Unable to copy'
+    setTimeout(() => (localError.value = ''), 1600)
+  }
+}
+
+async function handleGeneratePdf() {
+  localError.value = ''
+  try {
+    const blob = await generateFromHtml(htmlContent.value)
+    downloadBlob(blob, normalizeFilename(filename.value))
+  } catch (err) {
+    localError.value = err instanceof Error ? err.message : String(err)
+  }
+}
+
+async function handleUploadZip() {
+  localError.value = ''
+  try {
+    if (!zipFile.value) throw new Error('Please select a ZIP file first')
+    const blob = await generateFromZip(zipFile.value)
+    downloadBlob(blob, normalizeFilename(filename.value))
+  } catch (err) {
+    localError.value = err instanceof Error ? err.message : String(err)
+  }
+}
+
+function normalizeFilename(name: string | undefined) {
+  let n = name?.trim() || 'document.pdf'
+  if (!n.toLowerCase().endsWith('.pdf')) n = `${n}.pdf`
+  n = n.replace(/[<>:"/\\|?*\x00-\x1F]/g, '_')
+  return n
+}
+
+function clearPreview() {
+  localError.value = ''
+  previewMessage.value = "Generating preview..."
+  clearPreviewComposable()
+}
+
+async function generatePreview() {
+  previewMessage.value = "Generating preview..."
+  localError.value = ''
+  try {
+    let blob: Blob
+    if (method.value === 'editor') {
+      blob = await generateFromHtml(htmlContent.value)
+    } else {
+      if (!zipFile.value) throw new Error('Please select a ZIP file first')
+      blob = await generateFromZip(zipFile.value)
+    }
+    previewMessage.value = 'Preview of the PDF into an image...'
+    await renderFromBlob(blob)
+  } catch (err) {
+    previewError.value = err instanceof Error ? err.message : String(err)
+  } finally {
+    previewMessage.value = "Generating preview..."
+  }
+}
+
+const onHtmlDrop = (e: DragEvent) => {
+  e.preventDefault()
+  if (!e.dataTransfer?.files.length) return
+
+  const file = e.dataTransfer.files[0]
+  if (!file || (!file.name.toLowerCase().endsWith('.html') && !file.name.toLowerCase().endsWith('.htm'))) {
+    localError.value = 'Only .html and .htm files are supported'
+    setTimeout(() => (localError.value = ''), 5000)
+    return
+  }
+
+  const reader = new FileReader()
+  reader.onload = (ev) => {
+    htmlContent.value = ev.target?.result as string
+  }
+  reader.readAsText(file)
+}
+
+const onHtmlDragOver = (e: DragEvent) => {
+  e.preventDefault()
+}
+</script>
+
+<style>
+  @import './css/main.css';
+</style>
